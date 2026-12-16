@@ -79,6 +79,17 @@ def computeMrr(reranked):
     print(f"MRR: {mrrScore:.4f}")
     return mrrScore
 
+def recallAtK(candidates, k=50):
+    total = 0
+    found = 0
+    for id in candidates['queryId'].unique():
+        results = candidates[candidates['queryId'] == id].head(k)
+        total += 1
+        if results['isDup'].sum() > 0:
+            found += 1
+    print(f"Recall at {k}: {found}/{total} = {found/total:.4f}")
+    return found / total
+
 #--Error Analysis section--
 
 def errorAnalysis(reranked, threshold=0.5):
