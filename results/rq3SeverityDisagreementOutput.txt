@@ -1,0 +1,4 @@
+severity disagreement analysis
+total pairs with severity disagreement: 7869
+duplicates within disagreement: 55
+macro f1 on disagreement: 0.3893
