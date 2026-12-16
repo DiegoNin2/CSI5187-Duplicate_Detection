@@ -12,3 +12,5 @@ Run files in experiments folder to produce results:
 python experiments/withinproject.py
 python experiments/crossproject.py
 python experiments/severityaware.py
+
+Additionally, ignore the a files inside the data folders. I got a bit lazy in making them show up.
