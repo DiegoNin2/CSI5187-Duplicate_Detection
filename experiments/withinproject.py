@@ -9,7 +9,7 @@ from preprocessing.balance import balance
 from preprocessing.buildPairs import buildPairs
 from retrieval.bm25 import buildIndex, retrieveAll
 from reranking.crossencoder import loadModel, rerankAll
-from evaluation.metrics import computeMetrics, computeMap, computeMrr, recallAtK
+from evaluation.metrics import computeMetrics, computeMap, computeMrr
 
 #this file is for RQ1
 
@@ -41,7 +41,7 @@ def runRQ1():
     bm25Metrics = computeMetrics(bm25Candidates)
     bm25MAP = computeMap(bm25Candidates)
     bm25MRR = computeMrr(bm25Candidates)
-    recallAtK(bm25Candidates)
+    #recallAtK(bm25Candidates)
 
     #handle bm25 + crossencoder
     print("handling bm25 with crossencoder")
@@ -53,7 +53,7 @@ def runRQ1():
     rerankedMetrics = computeMetrics(reranked)
     rerankedMAP = computeMap(reranked)
     rerankedMRR = computeMrr(reranked)
-    recallAtK(reranked)
+    #recallAtK(reranked)
 
     #save results
     reranked.to_csv("results/rq1RerankedResults.csv", index=False)
